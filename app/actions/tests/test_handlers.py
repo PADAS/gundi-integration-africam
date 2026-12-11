@@ -1036,3 +1036,9 @@ async def test_pull_events_force_run_with_a_missing_slug_forces_only_resolved_ty
     saved = mock_state_manager.set_state.call_args.kwargs["state"]
     assert saved["last_execution_by_type"]["africam_wildlife"] == old
     assert saved["forced_run_applied"] == START.isoformat()
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Share selected wildlife sightings to AfriCam photo and video galleries."
